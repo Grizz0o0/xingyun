@@ -3,6 +3,7 @@ const express = require('express');
 const morgan = require('morgan');
 const helmet = require('helmet');
 const compress = require('compression');
+const { initAdminAccount } = require('../src/services/initAdmin.service');
 const app = express();
 
 //init middlewares
@@ -12,8 +13,13 @@ app.use(compress());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// init admin account
+(async function init() {
+    await initAdminAccount();
+})();
+
 //init routes
-app.use('/v1/api', require('./routes'));
+app.use('/', require('./routes/index'));
 
 //handle error
 app.use((req, res, next) => {

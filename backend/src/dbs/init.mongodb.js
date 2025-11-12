@@ -5,7 +5,6 @@ const {
 } = require('../configs/config.mongodb');
 
 const MONGODB_URI = `mongodb://${host}:${port}/${name}`;
-
 mongoose.set('strictQuery', true);
 mongoose.set('debug', process.env.NODE_ENV !== 'production');
 
@@ -20,7 +19,7 @@ async function initDatabase(retries = 5, delay = 3000) {
             return mongoose;
         } catch (err) {
             console.error(
-                `❌ MongoDB connection failed (attempt ${attempt}):`,
+                `MongoDB connection failed (attempt ${attempt}):`,
                 err.message
             );
             if (attempt < retries) {
